@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashni Movie Portal & PHP Lab</title>
+    <style>
+        /* Modern UI Styling */
+        :root {
+            --primary: #00d4ff;
+            --dark-bg: #0a0a0b;
+            --card-bg: #16161a;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a5;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body {
+            margin: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo { font-size: 24px; font-weight: 800; color: var(--primary); letter-spacing: 1px; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 30px; font-size: 14px; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Section 1: Home (Hero) */
+        #home {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), var(--dark-bg)), 
+                        url('https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        #home h1 { font-size: 4rem; margin: 0; text-transform: uppercase; }
+        #home p { font-size: 1.2rem; color: var(--primary); margin-top: 10px; }
+
+        /* Section 2: Movie Gallery (Pictures Only) */
+        #movies { padding: 80px 8%; }
+        .section-header { margin-bottom: 40px; border-left: 5px solid var(--primary); padding-left: 15px; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .movie-pic {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transition: 0.4s;
+            cursor: pointer;
+            border: 1px solid #222;
+        }
+
+        .movie-pic:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .movie-pic img { width: 100%; height: 320px; object-fit: cover; display: block; }
+
+        /* Section 3: About */
+        #about { padding: 80px 8%; background: #0f0f12; line-height: 1.8; }
+        .about-box { max-width: 800px; color: var(--text-dim); }
+
+        /* Section 4: PHP Program Execution Lab */
+        #php-lab { padding: 80px 8%; }
+        .terminal-window {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 30px;
+            font-family: 'Courier New', monospace;
+            color: #00ff88; /* Matrix Green */
+        }
+
+        .code-row { margin-bottom: 15px; border-bottom: 1px solid #1a1a1a; padding-bottom: 8px; }
+        .code-row b { color: var(--primary); }
+        .result { color: #fff; font-weight: bold; }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid #222; color: #444; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">ASHNI PORTAL</div>
+    <div class="nav-links">
+        <a href="#home">HOME</a>
+        <a href="#movies">MOVIES</a>
+        <a href="#about">ABOUT</a>
+        <a href="#php-lab">PHP LAB</a>
+    </div>
+</nav>
+
+<section id="home">
+    <h1>CINEMATIC UNIVERSE</h1>
+    <p>Official Movie Site & Backend Logic Hub</p>
+</section>
+
+<section id="movies">
+    <div class="section-header"><h2>MOVIE GALLERY</h2></div>
+    <div class="gallery-grid">
+        <div class="movie-pic"><img src="https://images.unsplash.com/photo-1613771404721-1f92d799e49f?q=80&w=400"></div>
+        <div class="movie-pic"><img src="https://images.unsplash.com/photo-1551269901-5c5e14c25df7?q=80&w=400"></div>
+        <div class="movie-pic"><img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=400"></div>
+        <div class="movie-pic"><img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=400"></div>
+        <div class="movie-pic"><img src="https://images.unsplash.com/photo-1580477302176-b604e3562212?q=80&w=400"></div>
+        <div class="movie-pic"><img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=400"></div>
+        <div class="movie-pic"><img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?q=80&w=400"></div>
+        <div class="movie-pic"><img src="https://images.unsplash.com/photo-1560169897-bb334ee5b3e5?q=80&w=400"></div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="section-header"><h2>ABOUT THIS PROJECT</h2></div>
+    <div class="about-box">
+        <p>Welcome to <strong>Ashni's Movie Portal</strong>. This website is a demonstration of modern web technologies integrated into a single-page application. It features a responsive layout designed for high-resolution displays, optimized image delivery, and a dedicated backend execution environment.</p>
+        <p>The primary focus of this project is the <strong>PHP Execution Lab</strong>, which showcases server-side logic, mathematical operations, and data handling required for BCA-level computer science projects.</p>
+    </div>
+</section>
+
+<section id="php-lab">
+    <div class="section-header"><h2>PHP EXECUTION LAB (10 PROGRAMS)</h2></div>
+    <div class="terminal-window">
+        
+        <div class="code-row">
+            <b>1. String Transformation:</b> 
+            <span class="result"><?php echo strtoupper("ashni portal active"); ?></span>
+        </div>
+
+        <div class="code-row">
+            <b>2. Math Logic (Area Calculation):</b> 
+            <span class="result">Area of Rectangle (10x5) = <?php echo (10 * 5); ?></span>
+        </div>
+
+        <div class="code-row">
+            <b>3. Even/Odd Verification:</b> 
+            <span class="result">Number 88 is <?php echo (88 % 2 == 0) ? "Even" : "Odd"; ?></span>
+        </div>
+
+        <div class="code-row">
+            <b>4. Factorial Logic (4!):</b> 
+            <span class="result"><?php $f=1; for($i=1;$i<=4;$i++) $f*=$i; echo $f; ?></span>
+        </div>
+
+        <div class="code-row">
+            <b>5. String Length:</b> 
+            <span class="result">'Pokemon' has <?php echo strlen("Pokemon"); ?> characters.</span>
+        </div>
+
+        <div class="code-row">
+            <b>6. Reverse ID:</b> 
+            <span class="result">Reverse of 'Ashni' is <?php echo strrev("Ashni"); ?></span>
+        </div>
+
+        <div class="code-row">
+            <b>7. Random Number Generator:</b> 
+            <span class="result">Security Key: <?php echo rand(1000, 9999); ?></span>
+        </div>
+
+        <div class="code-row">
+            <b>8. Power Function:</b> 
+            <span class="result">5 raised to power 3 = <?php echo pow(5, 3); ?></span>
+        </div>
+
+        <div class="code-row">
+            <b>9. System Timestamp:</b> 
+            <span class="result"><?php echo date("l, d-m-Y H:i:s"); ?></span>
+        </div>
+
+        <div class="code-row">
+            <b>10. PHP Server Check:</b> 
+            <span class="result">Running on Version: <?php echo phpversion(); ?></span>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    &copy; 2026 Ashni Creative Project | All PHP Logic Successfully Executed
+</footer>
+
+</body>
+</html>
